@@ -21,7 +21,7 @@ Pickers are snacks.nvim unless marked (fzf).
   <Space>,        n   Buffers
   <Space>fr       n   Recent files
   <Space>fo       n   Old files                                   (fzf)
-  <Space>fp       n   Projects  (:ProjectFzf)                     (fzf)
+  <Space>fp       n   Projects
   <Space>fh       n   Help tags                                   (fzf)
   <Space>fk       n   Keymaps                                     (fzf)
   <Space>fw       n   Grep word under cursor                      (fzf)

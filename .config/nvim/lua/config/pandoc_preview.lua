@@ -98,20 +98,20 @@ local function open(src_buf)
 	for _, lhs in ipairs({ "q", "<Esc>" }) do
 		vim.keymap.set("n", lhs, function()
 			close(src_buf)
-		end, { buffer = preview_buf, nowait = true })
+		end, { buf = preview_buf, nowait = true })
 	end
 
 	local augroup = vim.api.nvim_create_augroup("PandocPreview" .. src_buf, { clear = true })
 	vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI", "BufWritePost" }, {
 		group = augroup,
-		buffer = src_buf,
+		buf = src_buf,
 		callback = function()
 			schedule_render(src_buf)
 		end,
 	})
 	vim.api.nvim_create_autocmd("BufWipeout", {
 		group = augroup,
-		buffer = src_buf,
+		buf = src_buf,
 		callback = function()
 			close(src_buf)
 		end,
